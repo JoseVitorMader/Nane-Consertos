@@ -1,0 +1,297 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Nane Consertos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: ateliê rosa; hero com vestido no manequim, costuras tracejadas separando as seções. Tema único claro. */
+:root{--bg:#fff3f7;--blush:#ffdbe7;--pink:#e8548a;--deep:#a51f5b;--wine:#4a1230;--white:#fff;
+--display:"Fraunces",Georgia,serif;--body:"Nunito",system-ui,sans-serif;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--wine);font-family:var(--body);font-size:1.05rem;line-height:1.6;overflow-x:hidden}
+*{box-sizing:border-box}
+.wrap{max-width:66rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,4.6rem)}h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:1.5rem}h3{font-size:1.35rem}
+em{color:var(--deep);font-weight:500}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px dashed var(--pink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.7rem}
+.logo{font:italic 500 1.5rem var(--display);color:var(--deep);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:1.2rem;align-items:center}
+nav a{color:var(--wine);text-decoration:none;font-weight:600}
+@media(max-width:700px){nav a:not(.btn){display:none}}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--deep);color:var(--white)!important;font:800 1rem var(--body);padding:.75rem 1.4rem;border-radius:99px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px #a51f5b55}
+.btn.ghost{background:transparent;color:var(--deep)!important;box-shadow:inset 0 0 0 2px var(--deep)}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center;padding-block:3rem}
+.hero>*{min-width:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero h1,.hero p,.actions{animation:rise .9s both}.hero p{animation-delay:.2s;max-width:34rem}.actions{animation-delay:.4s;display:flex;gap:.8rem;flex-wrap:wrap}
+.art{width:100%;max-width:21rem;justify-self:center}
+.dress{animation:sway 5s ease-in-out infinite;transform-origin:150px 40px}
+.thread{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.8s .5s ease-out forwards}
+.spark{animation:twinkle 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.stitch{height:4px;background:repeating-linear-gradient(90deg,var(--pink) 0 14px,transparent 14px 24px);animation:run 1.2s linear infinite}
+section{padding-block:3.5rem}
+.band{background:var(--blush)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.2rem}
+.card{background:var(--white);border-radius:1.2rem;padding:1.4rem;outline:2px dashed var(--pink);outline-offset:-8px;transition:transform .25s}
+.card:hover{transform:translateY(-8px) rotate(-1.2deg)}
+.card svg{width:3rem;height:3rem;fill:none;stroke:var(--deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card:hover svg{animation:wiggle .6s}
+.card p{margin:.4rem 0 .8rem}
+.card button{background:none;border:0;padding:0;color:var(--deep);font:800 1rem var(--body);cursor:pointer;text-decoration:underline}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem;counter-reset:s}
+ol li{counter-increment:s}
+ol li::before{content:counter(s);display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--pink);color:var(--wine);font:600 1.4rem var(--display);margin-bottom:.7rem}
+form{background:var(--white);border-radius:1.5rem;padding:clamp(1.1rem,4vw,2rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:46rem}
+label,fieldset{display:grid;gap:.3rem;font-weight:800;font-size:.95rem;min-width:0;align-content:start}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.6rem}
+legend{padding:0;margin-bottom:.4rem}
+.chip{position:relative}.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:.55rem 1.1rem;border-radius:99px;border:2px solid var(--pink);cursor:pointer;transition:.2s}
+.chip input:checked+span{background:var(--deep);border-color:var(--deep);color:var(--white);transform:scale(1.05)}
+.chip input:focus-visible+span{outline:3px solid var(--wine);outline-offset:2px}
+input,select,textarea{font:400 1rem var(--body);color:var(--wine);background:var(--bg);border:2px solid var(--blush);border-radius:.7rem;padding:.65rem .8rem;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--pink)}
+.full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+#result{background:var(--blush);border-radius:1rem;padding:1.2rem;animation:rise .5s both}
+#message{white-space:pre-wrap;overflow-wrap:anywhere}
+#result .actions{animation:none}
+footer{background:var(--wine);color:var(--white);text-align:center;padding:2rem 16px}
+.reveal{animation:rise .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes twinkle{0%,100%{transform:scale(.5);opacity:.4}50%{transform:scale(1.1);opacity:1}}
+@keyframes run{to{background-position:24px 0}}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.thread{stroke-dashoffset:0}}
+.story{position:relative;padding-left:4rem;display:grid;gap:3rem;max-width:44rem}
+.line{position:absolute;left:1.35rem;top:2.6rem;bottom:0;width:4px;border-radius:4px;background:var(--blush)}
+.line i{display:block;width:100%;height:0;background:var(--deep);border-radius:4px}
+.spool{position:absolute;left:0;top:0;width:3rem;height:3rem}
+.ball{position:absolute;left:-.55rem;top:0;width:1.35rem;height:1.35rem;margin-top:-.4rem;border-radius:50%;background:repeating-linear-gradient(45deg,var(--deep) 0 3px,var(--pink) 3px 6px)}
+.chapter{position:relative;background:var(--white);border-radius:1.2rem;padding:1.3rem;transition:transform .4s,box-shadow .4s}
+.chapter::before{content:"";position:absolute;left:-3.1rem;top:1.5rem;width:1rem;height:1rem;border-radius:50%;background:var(--bg);border:3px solid var(--pink);transition:.3s}
+.chapter.on{transform:translateX(.5rem);box-shadow:0 10px 24px #a51f5b26}
+.chapter.on::before{background:var(--deep);border-color:var(--deep);transform:scale(1.35)}
+.chapter p,.review p{margin:.5rem 0 0}
+.track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-block:.5rem}
+.review{flex:0 0 min(19rem,85%);scroll-snap-align:start;background:var(--white);border-radius:1.2rem;padding:1.4rem;border:2px dashed var(--pink)}
+.stars{color:var(--deep);font-size:1.3rem;letter-spacing:.1em}
+.controls{display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+.picker{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.picker button{font:600 1rem var(--body);color:var(--wine);background:var(--white);border:2px solid var(--pink);border-radius:99px;padding:.55rem 1.1rem;cursor:pointer;transition:.2s}
+.picker button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--white)}
+#answer{background:var(--white);border-radius:1.2rem;padding:1.3rem;max-width:40rem;animation:rise .4s both}
+details{background:var(--white);border-radius:1rem;padding:1rem 1.2rem;margin-bottom:.7rem;max-width:44rem}
+summary{cursor:pointer;font-weight:800}
+details p{animation:rise .4s both}
+.float{position:fixed;z-index:6;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));animation:pulse 2s infinite}
+footer{padding-bottom:6rem!important}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #a51f5b88}100%{box-shadow:0 0 0 16px #a51f5b00}}
+</style>
+
+<header><div class="wrap"><a class="logo" href="#inicio">Nane Consertos</a>
+<nav aria-label="Principal"><a href="#historia">História</a><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="#como">Como funciona</a><a class="btn" href="#agendar">Agendar</a></nav></div></header>
+
+<main id="inicio">
+<div class="wrap hero">
+  <div>
+    <h1>Sua roupa com o <em>caimento</em> que você merece</h1>
+    <p>Consertos, ajustes e peças novas feitas pela Nane, com cuidado em cada ponto.</p>
+    <div class="actions"><a class="btn" href="#agendar">Agendar agora</a><a class="btn ghost" href="#servicos">Ver serviços</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 300 360" role="img" aria-label="Vestido rosa em um manequim">
+    <circle cx="150" cy="180" r="140" fill="#ffdbe7"/>
+    <path d="M150 250V325M110 335Q150 310 190 335" stroke="#4a1230" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g class="dress">
+      <circle cx="150" cy="50" r="9" fill="#4a1230"/><path d="M150 55V80" stroke="#4a1230" stroke-width="6"/>
+      <path d="M118 82Q150 105 182 82L172 155Q215 225 228 282Q150 308 72 282Q85 225 128 155Z" fill="#e8548a"/>
+      <path d="M128 155Q150 164 172 155" stroke="#4a1230" stroke-width="7" fill="none"/>
+      <path d="M88 270Q150 292 212 270" stroke="#fff" stroke-width="3" stroke-dasharray="8 7" fill="none"/>
+    </g>
+    <path class="thread" pathLength="1" d="M20 300C60 230 10 150 70 110S130 20 215 55S300 170 250 210S235 300 282 318" fill="none" stroke="#a51f5b" stroke-width="3" stroke-linecap="round"/>
+    <path class="spark" d="M255 80l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#a51f5b"/>
+    <path class="spark" style="animation-delay:1.2s" d="M48 190l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#a51f5b"/>
+  </svg>
+</div>
+<div class="stitch" aria-hidden="true"></div>
+
+<section id="historia"><div class="wrap">
+  <h2>A história da Nane</h2>
+  <div class="story" id="story">
+    <svg class="spool" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="3" width="32" height="7" rx="3" fill="#4a1230"/><rect x="8" y="38" width="32" height="7" rx="3" fill="#4a1230"/><rect x="12" y="10" width="24" height="28" fill="#e8548a"/><path d="M12 17l24 4M12 24l24 4M12 31l24 4" stroke="#a51f5b" stroke-width="3"/></svg>
+    <div class="line" aria-hidden="true"><i id="fill"></i><span class="ball" id="ball"></span></div>
+    <article class="chapter" style="margin-top:3.5rem"><h3>O primeiro ponto</h3><p>[Escrever: como e com quem a Nane aprendeu a costurar.]</p></article>
+    <article class="chapter"><h3>As primeiras clientes</h3><p>[Escrever: quando ela começou a costurar para outras pessoas.]</p></article>
+    <article class="chapter"><h3>O ateliê hoje</h3><p>[Escrever: o que ela mais gosta de fazer e como trabalha.]</p></article>
+    <article class="chapter"><h3>O próximo capítulo é com você</h3><p>Traga sua peça ou sua ideia. <a href="#agendar">Agende com a Nane</a>.</p></article>
+  </div>
+</div></section>
+
+<section id="servicos"><div class="wrap">
+  <h2>O que a Nane faz</h2>
+  <div class="grid">
+    <div class="card"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="35" r="6"/><circle cx="36" cy="35" r="6"/><path d="M16 30L36 6M32 30L12 6"/></svg><h3>Barras</h3><p>Calças, saias e vestidos na altura certa.</p><button type="button" data-s="Barra">Agendar barra</button></div>
+    <div class="card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40L38 8M38 8q8-6 4 4l-6 4M10 36q-8 8 4 8t12-10"/></svg><h3>Ajustes</h3><p>Apertar, alargar ou encurtar para vestir bem.</p><button type="button" data-s="Ajuste de tamanho">Agendar ajuste</button></div>
+    <div class="card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 4v26M30 4v26M18 10h6M24 16h6M18 22h6M19 30h10l-2 14h-6z"/></svg><h3>Zíper e reparos</h3><p>Troca de zíper, botões, rasgos e costuras soltas.</p><button type="button" data-s="Zíper ou reparo">Agendar reparo</button></div>
+    <div class="card"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 5q7 8 14 0l-3 16 11 22H9l11-22zM20 21h8"/></svg><h3>Roupa nova</h3><p>Peça sob medida a partir da sua ideia.</p><button type="button" data-s="Roupa nova sob medida">Encomendar peça</button></div>
+  </div>
+</div></section>
+
+<section id="como" class="band"><div class="wrap">
+  <h2>Como funciona</h2>
+  <ol>
+    <li><h3>Faça o pedido</h3><p>Escolha o serviço e a data de sua preferência.</p></li>
+    <li><h3>A Nane confirma</h3><p>Vocês combinam horário, valor e prazo pelo WhatsApp.</p></li>
+    <li><h3>Prove e receba</h3><p>Leve a peça ou tire as medidas e depois retire tudo prontinho.</p></li>
+  </ol>
+</div></section>
+
+<section id="ajuda"><div class="wrap">
+  <h2>O que sua roupa precisa?</h2>
+  <div class="picker" id="picker">
+    <button type="button" aria-pressed="false" data-v="Barra" data-t="Leve o calçado que costuma usar com a peça, para marcar a altura certa.">Está comprida</button>
+    <button type="button" aria-pressed="false" data-v="Ajuste de tamanho" data-t="Vista a peça na prova e conte onde ela incomoda.">Não veste bem</button>
+    <button type="button" aria-pressed="false" data-v="Zíper ou reparo" data-t="Leve a peça limpa e, se tiver, o botão ou pedaço que soltou.">Estragou</button>
+    <button type="button" aria-pressed="false" data-v="Roupa nova sob medida" data-t="Separe fotos de modelos que você gosta e pense na ocasião de uso.">Quero uma nova</button>
+  </div>
+  <div id="answer" hidden aria-live="polite"><h3 id="aTitle"></h3><p id="aText"></p><button class="btn" type="button" id="aGo">Agendar este serviço</button></div>
+</div></section>
+
+<section id="avaliacoes" class="band"><div class="wrap">
+  <h2>Avaliações no Google</h2>
+  <div class="track" id="track" tabindex="0" aria-label="Avaliações"></div>
+  <div class="controls"><button class="btn ghost" type="button" id="prev" aria-label="Avaliação anterior">←</button><button class="btn ghost" type="button" id="next" aria-label="Próxima avaliação">→</button><a class="btn" id="google" target="_blank" rel="noopener" hidden>Ver no Google</a></div>
+</div></section>
+
+<section id="duvidas"><div class="wrap">
+  <h2>Dúvidas comuns</h2>
+  <details><summary>Quanto custa?</summary><p>Depende da peça e do serviço. Mande os detalhes para a Nane combinar o valor.</p></details>
+  <details><summary>Em quanto tempo fica pronto?</summary><p>O prazo é combinado na confirmação do pedido. Se tiver uma data limite, avise nos detalhes.</p></details>
+  <details><summary>Posso mandar uma foto?</summary><p>Sim, envie na conversa do WhatsApp depois de mandar o pedido.</p></details>
+  <details><summary>A data escolhida já está garantida?</summary><p>Ainda não. Ela vale quando a Nane confirmar com você.</p></details>
+</div></section>
+
+<section id="agendar" class="band"><div class="wrap">
+  <h2>Agende com a Nane</h2>
+  <form id="form">
+    <fieldset class="full"><legend>O que você precisa?</legend>
+      <label class="chip"><input type="radio" name="tipo" value="Conserto" checked><span>Conserto</span></label>
+      <label class="chip"><input type="radio" name="tipo" value="Roupa nova"><span>Roupa nova</span></label>
+    </fieldset>
+    <label>Seu nome<input id="nome" required autocomplete="name"></label>
+    <label>Seu telefone<input id="fone" type="tel" required autocomplete="tel" placeholder="(00) 00000-0000"></label>
+    <label class="full">Serviço<select id="servico"><option>Barra</option><option>Ajuste de tamanho</option><option>Zíper ou reparo</option><option>Roupa nova sob medida</option><option>Outro</option></select></label>
+    <label>Data preferida<input id="data" type="date" required></label>
+    <label>Período<select id="periodo"><option>Manhã</option><option>Tarde</option></select></label>
+    <label class="full">Conte os detalhes<textarea id="detalhes" rows="3" placeholder="Ex.: calça jeans, fazer barra de 4 cm"></textarea></label>
+    <div class="full"><button class="btn" type="submit">Enviar pedido</button></div>
+    <div id="result" class="full" hidden aria-live="polite">
+      <strong id="status"></strong>
+      <p id="message"></p>
+      <div class="actions"><a id="zap" class="btn" target="_blank" rel="noopener">Enviar pelo WhatsApp</a><button id="copy" class="btn ghost" type="button">Copiar pedido</button></div>
+    </div>
+  </form>
+</div></section>
+</main>
+<footer>Nane Consertos · consertos e roupas sob medida</footer>
+<a class="btn float" id="float" href="#agendar" rel="noopener">WhatsApp</a>
+
+<script>
+// WhatsApp da Nane. FALTA O DDD: preencha os 2 dígitos para o envio direto funcionar.
+const DDD = "";
+const WHATSAPP = DDD ? "55" + DDD + "996736048" : "";
+// Avaliações reais, copiadas do perfil no Google: {nome:"", nota:5, texto:""}
+const AVALIACOES = [];
+const GOOGLE_URL = ""; // link do perfil da Nane no Google
+const $ = id => document.getElementById(id);
+const now = new Date();
+$("data").min = new Date(now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const tipo = v => document.querySelector(`input[name=tipo][value="${v}"]`).checked = true;
+document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+  $("servico").value = b.dataset.s;
+  tipo(b.dataset.s.startsWith("Roupa") ? "Roupa nova" : "Conserto");
+  $("result").hidden = true;
+  $("agendar").scrollIntoView();
+});
+document.querySelectorAll("input[name=tipo]").forEach(r => r.onchange = () => {
+  $("servico").value = r.value === "Roupa nova" ? "Roupa nova sob medida" : "Barra";
+});
+$("form").addEventListener("input", () => $("result").hidden = true);
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const msg = ["Olá, Nane! Quero agendar:",
+    "Tipo: " + document.querySelector("input[name=tipo]:checked").value,
+    "Serviço: " + $("servico").value,
+    "Data preferida: " + $("data").value.split("-").reverse().join("/") + " (" + $("periodo").value.toLowerCase() + ")",
+    "Nome: " + $("nome").value.trim(),
+    "Telefone: " + $("fone").value.trim(),
+    $("detalhes").value.trim() && "Detalhes: " + $("detalhes").value.trim()].filter(Boolean).join("\n");
+  $("message").textContent = msg;
+  $("zap").hidden = !WHATSAPP;
+  if (WHATSAPP) $("zap").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  $("status").textContent = WHATSAPP ? "Pedido pronto. Envie pelo WhatsApp para a Nane confirmar." : "Pedido pronto, mas ainda não enviado. Copie e mande para a Nane.";
+  $("copy").textContent = "Copiar pedido";
+  $("result").hidden = false;
+  if (WHATSAPP) window.open($("zap").href, "_blank", "noopener");
+  $("result").scrollIntoView({block:"nearest"});
+});
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText($("message").textContent); $("copy").textContent = "Copiado ✓"; }
+  catch { getSelection().selectAllChildren($("message")); $("copy").textContent = "Selecionado, copie o texto"; }
+};
+if (WHATSAPP) { $("float").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Olá, Nane! Vim pelo site.")}`; $("float").target = "_blank"; }
+
+// linha da história acompanha a rolagem
+function thread() {
+  const line = $("fill").parentElement, r = line.getBoundingClientRect();
+  const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  const px = end ? r.height : Math.max(0, Math.min(r.height, innerHeight * .65 - r.top));
+  $("fill").style.height = px + "px";
+  $("ball").style.top = px + "px";
+  $("ball").style.transform = `rotate(${px * 3}deg)`;
+  document.querySelectorAll(".chapter").forEach(c => c.classList.toggle("on", c.getBoundingClientRect().top + 30 < r.top + px));
+}
+addEventListener("scroll", thread, {passive:true}); addEventListener("resize", thread); thread();
+
+// carrossel
+const slots = AVALIACOES.length ? AVALIACOES : [1,2,3,4].map(n => ({vazio:n}));
+slots.forEach(a => {
+  const card = document.createElement("article"); card.className = "review";
+  const add = (tag, text, cls) => { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; card.append(el); };
+  if (a.vazio) { add("h3", "Espaço para avaliação " + a.vazio); add("p", "Aqui entra uma avaliação real do Google sobre a Nane."); }
+  else { add("div", "★".repeat(a.nota) + "☆".repeat(5 - a.nota), "stars"); add("p", a.texto); add("h3", a.nome); }
+  $("track").append(card);
+});
+const move = d => {
+  const t = $("track"), step = t.firstElementChild.offsetWidth + 16, max = t.scrollWidth - t.clientWidth;
+  const to = d > 0 && t.scrollLeft >= max - 5 ? 0 : d < 0 && t.scrollLeft <= 5 ? max : t.scrollLeft + d * step;
+  t.scrollTo({left:to});
+};
+$("prev").onclick = () => move(-1); $("next").onclick = () => move(1);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  setInterval(() => { if (!$("avaliacoes").matches(":hover, :focus-within")) move(1); }, 4500);
+if (GOOGLE_URL) { $("google").href = GOOGLE_URL; $("google").hidden = false; }
+
+// ajuda para escolher o serviço
+let chosen;
+document.querySelectorAll("#picker button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#picker button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  chosen = b.dataset.v; $("aTitle").textContent = chosen; $("aText").textContent = b.dataset.t; $("answer").hidden = false;
+});
+$("aGo").onclick = () => document.querySelector(`[data-s="${chosen}"]`).click();
+
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("reveal"); io.unobserve(en.target); } }), {threshold:.15});
+  document.querySelectorAll("h2,.grid>div,ol li,form,details").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) io.observe(el); });
+  // libera o hover dos cards depois da entrada
+  document.addEventListener("animationend", e => { if (e.animationName === "rise") e.target.classList.remove("reveal"); });
+}
+</script>
+
+</body></html>
